@@ -1,0 +1,87 @@
+[
+  {
+    "slug": "biketracker",
+    "name": "Biketracker",
+    "description": "Custom firmware for an nRF52833 Bluetooth location tag, plus an Android app that shows the tag's position, history and battery.",
+    "status": "active",
+    "tags": [
+      "nRF52833",
+      "Bluetooth LE",
+      "Android"
+    ],
+    "url": null
+  },
+  {
+    "slug": "openorbit",
+    "name": "OpenOrbit",
+    "description": "My software agency. We build AI agents and software for clients.",
+    "status": "shipped",
+    "tags": [
+      "Astro",
+      "React"
+    ],
+    "url": "https://openorbit.tech"
+  },
+  {
+    "slug": "tabtidy",
+    "name": "TabTidy",
+    "description": "A Chrome extension that groups tabs by site, closes duplicate and forgotten tabs, and lets you snooze a tab until later.",
+    "status": "active",
+    "tags": [
+      "Chrome Extension",
+      "JavaScript"
+    ],
+    "url": "https://github.com/AslamSDM/tabtidy"
+  },
+  {
+    "slug": "tudu",
+    "name": "Tudu",
+    "description": "A todo app for macOS and Android, with widgets and quick add shortcuts. Tasks sync between devices through a Cloudflare Worker.",
+    "status": "active",
+    "tags": [
+      "Swift",
+      "SwiftUI",
+      "Android",
+      "Cloudflare Workers"
+    ],
+    "url": "https://github.com/AslamSDM/tudu"
+  },
+  {
+    "slug": "caselaw-agent",
+    "name": "Caselaw Agent",
+    "description": "Natural language search over UK judgments from Find Case Law. It highlights the paragraphs that answer you and checks each quote.",
+    "status": "active",
+    "tags": [
+      "Next.js",
+      "PostgreSQL",
+      "pgvector",
+      "AI SDK"
+    ],
+    "url": "https://github.com/AslamSDM/caselaw-agent"
+  },
+  {
+    "slug": "scout",
+    "name": "Scout Agent",
+    "description": "A desktop agent that watches topics you pick, collects and checks articles, and sends you a digest with citations on your schedule.",
+    "status": "paused",
+    "tags": [
+      "TypeScript",
+      "Electron",
+      "PostgreSQL"
+    ],
+    "url": "https://github.com/AslamSDM/scout-agent"
+  },
+  {
+    "slug": "openprx",
+    "name": "OpenPRX",
+    "description": "An AI search and research assistant with web search, PDF upload and chat history. It runs as a desktop app or a web app.",
+    "status": "paused",
+    "tags": [
+      "React",
+      "Fastify",
+      "Qdrant",
+      "Tauri"
+    ],
+    "url": "https://github.com/AslamSDM/OpenPRX"
+  }
+]

@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Figtree } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import Navbar from "@/components/navbar";
+import { cn } from "@/lib/utils";
+import resume from "@/data/resume.json";
+
+const figtree = Figtree({subsets:['latin'],variable:'--font-sans'});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,10 +19,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Mohammed Aslam S | AI Engineer",
-  description:
-    "Mohammed Aslam S is a software engineer specializing in Rust, Go, TypeScript, blockchain, AI/ML, and full-stack product development. View portfolio, projects, blog, and CV.",
-  metadataBase: new URL("https://aslam.sh"),
+  title: "Mohammed Aslam S | Lead AI Engineer",
+  description: resume.metaDescription,
+  metadataBase: new URL("https://aslamsdm.vercel.app"),
   alternates: {
     canonical: "/",
   },
@@ -41,13 +44,12 @@ export const metadata: Metadata = {
     "Solidity",
     "Full Stack Developer",
   ],
-  authors: [{ name: "Mohammed Aslam S", url: "https://aslam.sh" }],
+  authors: [{ name: "Mohammed Aslam S", url: "https://aslamsdm.vercel.app" }],
   creator: "Mohammed Aslam S",
   openGraph: {
-    title: "Mohammed Aslam S | AI Engineer",
-    description:
-      "Portfolio of Mohammed Aslam S — software engineer building scalable backends, AI automation, and blockchain products.",
-    url: "https://aslam.sh",
+    title: "Mohammed Aslam S | Lead AI Engineer",
+    description: resume.metaDescription,
+    url: "https://aslamsdm.vercel.app",
     siteName: "Mohammed Aslam S",
     locale: "en_US",
     type: "website",
@@ -62,10 +64,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mohammed Aslam S | AI Engineer",
-    description:
-      "Portfolio of Mohammed Aslam S — software engineer building scalable backends, AI automation, and blockchain products.",
-    images: ["/preview.png"],
+    title: "hey I'm aslam",
+    description: resume.metaDescription,
+    images: ["/twitter-preview.png"],
   },
   robots: {
     index: true,
@@ -89,7 +90,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={cn("font-sans", figtree.variable)}>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >

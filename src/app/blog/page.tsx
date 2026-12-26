@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Blog | Mohammed Aslam S",
     description: "Articles on engineering, building products, and lessons learned.",
-    url: "https://aslam.sh/blog",
+    url: "https://aslamsdm.vercel.app/blog",
     type: "website",
   },
 };

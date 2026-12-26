@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     openGraph: {
       title: post.title,
       description: post.summary,
-      url: `https://aslam.sh/blog/${slug}`,
+      url: `https://aslamsdm.vercel.app/blog/${slug}`,
       type: "article",
       publishedTime: post.date,
       authors: ["Mohammed Aslam S"],

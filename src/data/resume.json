@@ -1,0 +1,231 @@
+{
+  "headline": "Lead AI Engineer",
+  "about": "I am a Lead AI Engineer at Gistr.so, where I work remotely. At Gistr I cut first-response latency on long chat threads from 22.6s to 0.83s, built the Gistr MCP server with OAuth, and shipped long-term user memory. Before that I wrote Rust backends at Janium.ai and KingIT Solutions, EVM DApps at Onchain VC, and Node.js APIs at Pepped Ones. I work mostly in Rust, Go, TypeScript and Python.",
+  "metaDescription": "Mohammed Aslam S is a Lead AI Engineer at Gistr.so who builds LLM features and backends in Rust, Go, TypeScript and Python.",
+  "experiences": [
+    {
+      "company": "Gistr.so",
+      "role": "Lead AI Engineer",
+      "location": "Remote",
+      "duration": "March 2026 – Present",
+      "achievements": [
+        "Cut first-response latency on long chat threads from 22.6s to 0.83s; integrated DeepSeek API directly with OpenRouter fallback for 2–4x faster time-to-first-token",
+        "Restructured LLM context layout for prompt caching, raising cache hit rate from 30% to 93%; cut Deep Research runs from 25 to 7 min; added runaway-turn cost limits and fixed 3 billing bugs",
+        "Built the Gistr MCP server with OAuth, letting ChatGPT, Claude and Manus search and write to users’ libraries",
+        "Shipped long-term user memory to production, backfilling 1,121 history jobs for 99 paid users with zero failures",
+        "Analyzed 16K+ users to find first-week conversion signals (smart-question users convert 6x above average); built a free-to-paid propensity model validated on 31,675 user records over 12 months",
+        "Designed 4-segment lifecycle campaigns with 20% holdout groups, targeted email/in-app nudges and paid-user win-back flows; built traction reporting on revenue, cohort retention and signups by country"
+      ]
+    },
+    {
+      "company": "Janium.ai",
+      "role": "Software Developer",
+      "location": "US (Remote)",
+      "duration": "Jan 2026 – March 2026",
+      "achievements": [
+        "Built frontend dashboard with Zapier-like visual interface for LinkedIn and email automation workflows using React.js/Next.js",
+        "Developed Rust Backend with GraphQL API and Rust actors for LinkedIn automation at scale",
+        "Integrated Xpra-based browser automation for headless LinkedIn session management and interaction orchestration"
+      ]
+    },
+    {
+      "company": "KingIT Solutions",
+      "role": "Software Engineer",
+      "location": "Hungary (Remote)",
+      "duration": "March 2024 – January 2026",
+      "achievements": [
+        "Architected high-availability Rust Backend systems utilizing DevOps tools like Kubernetes for orchestration and horizontal scaling",
+        "Engineered prediction market DApp using Chainlink oracles/automation with 99.9% uptime on EVM chains",
+        "Optimized smart contract Gas Estimations and consumption by 25% through storage layout restructuring",
+        "Built customer care call automation services using Python/FastAPI with conversational AI pipelines",
+        "Fine-tuned LLM models using PyTorch for domain-specific inference, improving response accuracy for client workflows"
+      ]
+    },
+    {
+      "company": "Onchain VC",
+      "role": "Software Engineer (Blockchain, AI)",
+      "location": "London (Remote)",
+      "duration": "Feb 2022 – Dec 2023",
+      "achievements": [
+        "Spearheaded development of 15+ EVM DApps (interacting with ETH and ERC 20 Tokens) using Next.js/React.js frontend and Node.js Backend with PostgreSQL/Redis",
+        "Deployed AWS infrastructure supporting 50K+ monthly active users across staking/swapping protocols, utilizing various DevOps tools",
+        "Pioneered AI-DApp integration using LLM fine-tuning (LoRa/QLoRa) for 40% faster inference",
+        "Developed cross-chain Telegram bots (EVM/Solana/APTOS) handling 100k monthly requests"
+      ]
+    },
+    {
+      "company": "Pepped Ones",
+      "role": "Fullstack Developer",
+      "location": "Trivandrum",
+      "duration": "Jan 2019 – Jan 2022",
+      "achievements": [
+        "Built scalable REST APIs (Backend) with Express.js/Node.js and MongoDB serving 10K+ daily requests",
+        "Developed Web3 applications with Solidity smart contracts for decentralized finance platforms on EVM chains",
+        "Created and maintained blockchain indexing services for on-chain data analysis"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Remawt",
+      "description": "Makes motion graphics product videos. LangGraph plans the scenes, Remotion renders them on dedicated servers, and BullMQ queues the jobs.",
+      "tech": [
+        "LangGraph",
+        "FFmpeg",
+        "Remotion",
+        "BullMQ",
+        "Node.js"
+      ],
+      "href": "https://remawt.com"
+    },
+    {
+      "title": "Chatqik",
+      "description": "A support chatbot for WhatsApp and web. It answers from product docs with RAG, in English and Malayalam, and can hand off to a human.",
+      "tech": [
+        "TypeScript",
+        "Node.js",
+        "PostgreSQL",
+        "Qdrant",
+        "Mastra",
+        "Vercel AI SDK"
+      ],
+      "href": "https://chatqik.com"
+    },
+    {
+      "title": "Mentiq Analytics",
+      "description": "A product analytics platform with Go event ingestion, TimescaleDB, React and Next.js SDKs, funnels and churn prediction.",
+      "tech": [
+        "Golang",
+        "PostgreSQL",
+        "TimescaleDB",
+        "Redis",
+        "React.js",
+        "Next.js",
+        "Claude SDK"
+      ],
+      "href": "https://mentiq-dashboard.vercel.app/"
+    },
+    {
+      "title": "Prawler",
+      "description": "Automates outreach on LinkedIn, X and Reddit, with a FastAPI dashboard. Its browser automation uses computer vision to cope with UI changes.",
+      "tech": [
+        "Python",
+        "FastAPI",
+        "Gemini",
+        "Ollama",
+        "nodriver",
+        "Chrome Ext."
+      ],
+      "href": null
+    },
+    {
+      "title": "ReelsFly",
+      "description": "An AI video generation platform. Its Story Mode builds a storyboard, then the scenes, then the video and audio.",
+      "tech": [
+        "Next.js",
+        "Python",
+        "FFmpeg",
+        "Stable Diffusion",
+        "TTS"
+      ],
+      "href": null
+    }
+  ],
+  "education": {
+    "school": "College of Engineering Trivandrum",
+    "degree": "BTech Electrical and Electronics Engineering",
+    "detail": "CGPA 8.38 (First Class)",
+    "location": "Trivandrum, Kerala"
+  },
+  "skills": {
+    "Languages": [
+      "Rust",
+      "Go",
+      "TypeScript",
+      "JavaScript",
+      "SQL",
+      "Python",
+      "C",
+      "C++",
+      "C#",
+      "Huff"
+    ],
+    "Web Technologies": [
+      "React.js",
+      "Next.js",
+      "Node.js",
+      "Nest.js",
+      "Express.js",
+      "Flutter",
+      "Actix",
+      "Axum",
+      "Redux",
+      "Tailwind CSS",
+      "Gin",
+      "Remotion",
+      "FastAPI",
+      "Chrome Extensions"
+    ],
+    "Blockchain": [
+      "Solidity",
+      "Foundry",
+      "Hardhat",
+      "Ethers.js",
+      "EVM",
+      "Solana",
+      "ERC20",
+      "Gas Estimation",
+      "Web3.js"
+    ],
+    "Backend & Databases": [
+      "Rust (Actix, Axum)",
+      "Go (Gin)",
+      "Python (FastAPI)",
+      "Node.js (NestJS, Express)",
+      "PostgreSQL",
+      "TimescaleDB",
+      "MongoDB",
+      "Redis",
+      "Prisma",
+      "Supabase",
+      "BullMQ",
+      "Kafka",
+      "SQLite",
+      "Qdrant",
+      "Drizzle ORM"
+    ],
+    "DevOps & Tools": [
+      "Docker",
+      "Kubernetes",
+      "Linux",
+      "Git",
+      "AWS",
+      "GCP",
+      "Azure",
+      "Xpra",
+      "SendGrid",
+      "Apify"
+    ],
+    "AI/ML": [
+      "PyTorch",
+      "LangChain",
+      "LangGraph",
+      "LlamaIndex",
+      "Claude SDK",
+      "LoRa",
+      "Fine-tuning & Quantization",
+      "Gemini",
+      "Ollama",
+      "Mastra",
+      "Vercel AI SDK",
+      "Whisper",
+      "MLFlow",
+      "ZenML",
+      "Hugging Face",
+      "MCP",
+      "DeepSeek",
+      "OpenRouter",
+      "Prompt Caching"
+    ]
+  }
+}

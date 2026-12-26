@@ -1,122 +1,15 @@
-"use client";
-
 import Link from "next/link";
 import Image from "next/image";
 import { Github, Linkedin, Mail, Phone } from "lucide-react";
+import { GithubGraph } from "@/components/github-graph";
+import { SideProjects } from "@/components/side-projects";
+import resume from "@/data/resume.json";
 
-const experiences = [
-  {
-    company: "Janium.ai",
-    role: "Software Developer",
-    location: "US (Remote)",
-    duration: "Jan 2026 – March 2026",
-    achievements: [
-      "Built frontend dashboard with a Zapier-like visual interface for LinkedIn and email automation workflows using React.js/Next.js.",
-      "Developed Rust backend with GraphQL API and Rust actors for LinkedIn automation at scale.",
-      "Integrated Xpra-based browser automation for headless LinkedIn session management and interaction orchestration.",
-    ],
-  },
-  {
-    company: "KingIT Solutions",
-    role: "Software Engineer",
-    location: "Hungary (Remote)",
-    duration: "March 2024 – January 2026",
-    achievements: [
-      "Architected high-availability Rust backend systems utilizing Kubernetes for orchestration and horizontal scaling.",
-      "Engineered a prediction market DApp using Chainlink oracles/automation with 99.9% uptime on EVM chains.",
-      "Optimized smart contract gas estimation and consumption by 25% through storage layout restructuring.",
-      "Built customer care call automation services using Python/FastAPI with conversational AI pipelines.",
-      "Fine-tuned LLM models using PyTorch for domain-specific inference, improving response accuracy for client workflows.",
-    ],
-  },
-  {
-    company: "Onchain VC",
-    role: "Software Engineer (Blockchain, AI)",
-    location: "London (Remote)",
-    duration: "Feb 2022 – Dec 2023",
-    achievements: [
-      "Spearheaded development of 15+ EVM DApps (interacting with ETH and ERC-20 tokens) using Next.js/React.js frontend and Node.js backend with PostgreSQL/Redis.",
-      "Deployed AWS infrastructure supporting 50K+ monthly active users across staking/swapping protocols.",
-      "Pioneered AI-DApp integration using LLM fine-tuning (LoRa/QLoRa) for 40% faster inference.",
-      "Developed cross-chain Telegram bots (EVM/Solana/APTOS) handling 100k monthly requests.",
-    ],
-  },
-  {
-    company: "Pepped Ones",
-    role: "Fullstack Developer",
-    location: "Trivandrum",
-    duration: "Jan 2019 – Jan 2022",
-    achievements: [
-      "Built scalable REST APIs with Express.js/Node.js and MongoDB serving 10K+ daily requests.",
-      "Contributed to React.js-based frontends improving user engagement by 35%.",
-      "Developed Web3 applications with Solidity smart contracts for decentralized finance platforms on EVM chains.",
-      "Created and maintained blockchain indexing services for on-chain data analysis.",
-    ],
-  },
-];
+// Side projects come from sidequest; rebuild the page hourly to pick up changes.
+export const revalidate = 3600;
 
-const education = {
-  school: "College of Engineering Trivandrum",
-  degree: "BTech Electrical and Electronics Engineering",
-  detail: "CGPA 8.38 (First Class)",
-  location: "Trivandrum, Kerala",
-};
-
-const skills: Record<string, string[]> = {
-  Languages: ["Rust", "Go", "TypeScript", "JavaScript", "SQL", "Python", "C", "C++", "C#", "Huff"],
-  "Web Technologies": [
-    "React.js",
-    "Next.js",
-    "Node.js",
-    "Nest.js",
-    "Express.js",
-    "Flutter",
-    "Actix",
-    "Axum",
-    "Redux",
-    "Tailwind CSS",
-    "Gin",
-    "Remotion",
-    "FastAPI",
-    "Chrome Extensions",
-  ],
-  Blockchain: ["Solidity", "Foundry", "Hardhat", "Ethers.js", "EVM", "Solana", "ERC20", "Gas Estimation", "Web3.js"],
-  "Backend & Databases": [
-    "Rust (Actix, Axum)",
-    "Go (Gin)",
-    "Python (FastAPI)",
-    "Node.js (NestJS, Express)",
-    "PostgreSQL",
-    "TimescaleDB",
-    "MongoDB",
-    "Redis",
-    "Prisma",
-    "Supabase",
-    "BullMQ",
-    "Kafka",
-    "SQLite",
-    "Qdrant",
-    "Drizzle ORM",
-  ],
-  "DevOps & Tools": ["Docker", "Kubernetes", "Linux", "Git", "AWS", "GCP", "Azure", "Xpra", "SendGrid", "Apify"],
-  "AI/ML": [
-    "PyTorch",
-    "LangChain",
-    "LangGraph",
-    "LlamaIndex",
-    "Claude SDK",
-    "LoRa",
-    "Fine-tuning & Quantization",
-    "Gemini",
-    "Ollama",
-    "Mastra",
-    "Vercel AI SDK",
-    "Whisper",
-    "MLFlow",
-    "ZenML",
-    "Hugging Face",
-  ],
-};
+const { experiences, education, projects } = resume;
+const skills: Record<string, string[]> = resume.skills;
 
 const socialLinks = [
   { icon: Mail, label: "Email", href: "mailto:aslamprpd@gmail.com" },
@@ -124,60 +17,6 @@ const socialLinks = [
   { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com/in/mohammed-aslam-saidummadath" },
   { icon: Phone, label: "Phone", href: "tel:+91-8281794564" },
 ];
-
-interface Project {
-  title: string;
-  description: string;
-  tech: string[];
-  href: string;
-}
-
-const projects: Project[] = [
-  {
-    title: "Janium.ai",
-    description: "LinkedIn and email automation platform with a Zapier-like visual workflow builder and Rust actor backend.",
-    tech: ["React.js", "Next.js", "Rust", "GraphQL", "Xpra"],
-    href: "https://app.janium.ai/",
-  },
-  {
-    title: "Remawt",
-    description: "Motion graphics video generation platform using LangGraph orchestration, Remotion rendering, and BullMQ job queues.",
-    tech: ["LangGraph", "Remotion", "BullMQ", "Node.js"],
-    href: "https://remawt.com",
-  },
-  {
-    title: "Mentiq Analytics",
-    description: "Full-stack analytics platform with Go backend, TimescaleDB time-series storage, and AI churn prediction.",
-    tech: ["Go", "PostgreSQL", "TimescaleDB", "Next.js", "Claude SDK"],
-    href: "https://mentiq-dashboard.vercel.app/",
-  },
-  {
-    title: "Prawler",
-    description: "AI-powered stealth social media automation and outreach system with CV-resistant browser automation.",
-    tech: ["Python", "FastAPI", "Gemini", "nodriver"],
-    href: "#",
-  },
-  {
-    title: "Chatqik",
-    description: "Multilingual customer support chatbot for WhatsApp and web using RAG and Mastra AI orchestration.",
-    tech: ["Node.js", "Qdrant", "Mastra", "Vercel AI SDK"],
-    href: "https://chatqik.com",
-  },
-  {
-    title: "PredictX",
-    description: "Decentralized prediction market with real-time chat, wallet auth, and AI contract validation.",
-    tech: ["Next.js", "Solidity", "Viem", "Socket.io"],
-    href: "https://predictx-mu.vercel.app/",
-  },
-  {
-    title: "Axton Protocol",
-    description: "Anonymized OTC trading platform for blockchain assets with zero slippage and real yield.",
-    tech: ["Next.js", "Node.js", "WebSocket", "Framer Motion"],
-    href: "https://axtonmarkets.com",
-  },
-];
-
-
 
 export default function HomePage() {
   return (
@@ -200,9 +39,7 @@ export default function HomePage() {
               <h1 className="text-[34px] leading-[1.15] font-bold tracking-tight text-foreground">
                 Mohammed Aslam S
               </h1>
-              <p className="text-base text-text-muted mt-1">
-                AI Engineer
-              </p>
+              <p className="text-base text-text-muted mt-1">{resume.headline}</p>
             </div>
           </div>
 
@@ -245,11 +82,27 @@ export default function HomePage() {
         <section>
           <h2 className="text-xl font-semibold text-foreground mb-2.5">About</h2>
           <p className="text-[15px] leading-[1.7] text-foreground">
-            Full-stack engineer with deep experience in Rust, Go, TypeScript, Python, and blockchain
-            development. I design and build scalable backends, AI-powered automation pipelines,
-            DeFi applications, and developer tooling. Currently focused on agentic systems,
-            video generation platforms, and high-throughput Rust services.
+            {resume.about}
           </p>
+        </section>
+
+        {/* GitHub Contributions */}
+        <section className="mt-8">
+          <h2 className="text-xl font-semibold text-foreground mb-3">GitHub</h2>
+          <div className="notion-card">
+            <GithubGraph
+              account="AslamSDM"
+              months={21}
+              animation="cascade"
+              animationSpeed={1.4}
+              cellSize={10}
+              cellGap={2}
+
+              cellRadius={4}
+              ambientEffect="twinkle"
+              ambientIntensity={0.7}
+            />
+          </div>
         </section>
 
         {/* Projects */}
@@ -261,31 +114,44 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="grid sm:grid-cols-2 gap-3">
-            {projects.map((project) => (
-              <a
-                key={project.title}
-                href={project.href}
-                target={project.href.startsWith("http") ? "_blank" : undefined}
-                rel={project.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="block notion-card group"
-              >
-                <h3 className="font-semibold text-foreground group-hover:text-text-muted transition-colors">
-                  {project.title}
-                </h3>
-                <p className="text-sm leading-[1.6] text-text-muted mt-1">
-                  {project.description}
-                </p>
-                <div className="flex flex-wrap gap-1.5 mt-3">
-                  {project.tech.map((tech) => (
-                    <span key={tech} className="notion-pill text-xs">
-                      {tech}
-                    </span>
-                  ))}
+            {projects.map((project) => {
+              const card = (
+                <>
+                  <h3 className="font-semibold text-foreground group-hover:text-text-muted transition-colors">
+                    {project.title}
+                  </h3>
+                  <p className="text-sm leading-[1.6] text-text-muted mt-1">
+                    {project.description}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5 mt-3">
+                    {project.tech.map((tech) => (
+                      <span key={tech} className="notion-pill text-xs">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </>
+              );
+              return project.href ? (
+                <a
+                  key={project.title}
+                  href={project.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block notion-card group"
+                >
+                  {card}
+                </a>
+              ) : (
+                <div key={project.title} className="notion-card">
+                  {card}
                 </div>
-              </a>
-            ))}
+              );
+            })}
           </div>
         </section>
+
+        <SideProjects />
 
         {/* Experience */}
         <section className="mt-8">
