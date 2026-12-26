@@ -9,11 +9,8 @@ const STATUS_LABELS: Record<string, string> = {
 
 export async function SideProjects() {
   const projects = await getSideProjects();
-  if (projects.length === 0) return null;
-
   return (
-    <section className="mt-8">
-      <h2 className="text-xl font-semibold text-foreground mb-1">Side projects</h2>
+    <>
       <p className="text-sm text-text-muted mb-3">
         I build these projects in my own time, and this list updates itself.
       </p>
@@ -56,6 +53,6 @@ export async function SideProjects() {
           );
         })}
       </div>
-    </section>
+    </>
   );
 }

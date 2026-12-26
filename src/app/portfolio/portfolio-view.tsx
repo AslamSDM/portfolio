@@ -3,6 +3,7 @@
 import { useState, useMemo, type ReactNode } from "react";
 import Image from "next/image";
 import { ExternalLink, Github, Play, X } from "lucide-react";
+import { ProjectTabs } from "@/components/project-tabs";
 import { AnimatePresence, motion } from "framer-motion";
 
 interface Project {
@@ -350,80 +351,85 @@ export default function PortfolioView({ children }: { children?: ReactNode }) {
 
         <hr className="notion-divider" />
 
-        {/* Filters */}
-        <div className="flex flex-wrap gap-2 mb-8">
-          {filters.map((filter) => (
-            <button
-              key={filter.id}
-              onClick={() => setActiveFilter(filter.id)}
-              className={`px-3 py-1.5 text-sm rounded-md transition-colors ${
-                activeFilter === filter.id
-                  ? "bg-foreground text-background"
-                  : "text-text-muted hover:bg-hover hover:text-foreground"
-              }`}
-            >
-              {filter.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Project list */}
-        <div className="space-y-4">
-          {filteredProjects.map((project) => (
-            <button
-              key={project.id}
-              onClick={() => setSelectedProject(project)}
-              className="w-full text-left notion-card group"
-            >
-              <div className="flex flex-col sm:flex-row gap-4">
-                {project.screenshotUrl && (
-                <div className="relative w-full sm:w-40 h-28 shrink-0 rounded overflow-hidden border border-border bg-muted"
-                >
-                  <Image
-                    src={project.screenshotUrl}
-                    alt={project.title}
-                    fill
-                    className="object-cover"
-                  />
-                  {project.videoUrl && (
-                    <div className="absolute inset-0 flex items-center justify-center bg-black/20">
-                      <Play size={20} className="text-white fill-white" />
-                    </div>
-                  )}
-                </div>
-                )}
-
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-lg font-semibold text-foreground group-hover:text-text-muted transition-colors">
-                      {project.title}
-                    </h3>
-                    <span className="text-xs text-text-muted shrink-0 mt-1">
-                      {statusLabel(project.status)}
-                    </span>
-                  </div>
-
-                  <p className="text-[15px] leading-[1.6] text-foreground mt-1">
-                    {project.description}
-                  </p>
-
-                  <div className="flex flex-wrap items-center gap-2 mt-3">
-                    {project.tech.slice(0, 6).map((tech) => (
-                      <span key={tech} className="notion-pill text-xs">
-                        {tech}
-                      </span>
-                    ))}
-                    {project.tech.length > 6 && (
-                      <span className="text-xs text-text-muted">+{project.tech.length - 6} more</span>
-                    )}
-                  </div>
-                </div>
+        <ProjectTabs
+          projects={
+            <>
+              {/* Filters */}
+              <div className="flex flex-wrap gap-2 mb-8">
+                {filters.map((filter) => (
+                  <button
+                    key={filter.id}
+                    onClick={() => setActiveFilter(filter.id)}
+                    className={`px-3 py-1.5 text-sm rounded-md transition-colors ${
+                      activeFilter === filter.id
+                        ? "bg-foreground text-background"
+                        : "text-text-muted hover:bg-hover hover:text-foreground"
+                    }`}
+                  >
+                    {filter.label}
+                  </button>
+                ))}
               </div>
-            </button>
-          ))}
-        </div>
 
-        {children}
+              {/* Project list */}
+              <div className="space-y-4">
+                {filteredProjects.map((project) => (
+                  <button
+                    key={project.id}
+                    onClick={() => setSelectedProject(project)}
+                    className="w-full text-left notion-card group"
+                  >
+                    <div className="flex flex-col sm:flex-row gap-4">
+                      {project.screenshotUrl && (
+                      <div className="relative w-full sm:w-40 h-28 shrink-0 rounded overflow-hidden border border-border bg-muted"
+                      >
+                        <Image
+                          src={project.screenshotUrl}
+                          alt={project.title}
+                          fill
+                          className="object-cover"
+                        />
+                        {project.videoUrl && (
+                          <div className="absolute inset-0 flex items-center justify-center bg-black/20">
+                            <Play size={20} className="text-white fill-white" />
+                          </div>
+                        )}
+                      </div>
+                      )}
+
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-start justify-between gap-2">
+                          <h3 className="text-lg font-semibold text-foreground group-hover:text-text-muted transition-colors">
+                            {project.title}
+                          </h3>
+                          <span className="text-xs text-text-muted shrink-0 mt-1">
+                            {statusLabel(project.status)}
+                          </span>
+                        </div>
+
+                        <p className="text-[15px] leading-[1.6] text-foreground mt-1">
+                          {project.description}
+                        </p>
+
+                        <div className="flex flex-wrap items-center gap-2 mt-3">
+                          {project.tech.slice(0, 6).map((tech) => (
+                            <span key={tech} className="notion-pill text-xs">
+                              {tech}
+                            </span>
+                          ))}
+                          {project.tech.length > 6 && (
+                            <span className="text-xs text-text-muted">+{project.tech.length - 6} more</span>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </>
+          }
+          sideProjects={children}
+        />
       </article>
 
       {/* Detail Modal */}

@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Github, Linkedin, Mail, Phone } from "lucide-react";
 import { GithubGraph } from "@/components/github-graph";
+import { ProjectTabs } from "@/components/project-tabs";
 import { SideProjects } from "@/components/side-projects";
 import resume from "@/data/resume.json";
 
@@ -86,73 +87,6 @@ export default function HomePage() {
           </p>
         </section>
 
-        {/* GitHub Contributions */}
-        <section className="mt-8">
-          <h2 className="text-xl font-semibold text-foreground mb-3">GitHub</h2>
-          <div className="notion-card">
-            <GithubGraph
-              account="AslamSDM"
-              months={21}
-              animation="cascade"
-              animationSpeed={1.4}
-              cellSize={10}
-              cellGap={2}
-
-              cellRadius={4}
-              ambientEffect="twinkle"
-              ambientIntensity={0.7}
-            />
-          </div>
-        </section>
-
-        {/* Projects */}
-        <section className="mt-8">
-          <div className="flex items-center justify-between mb-3">
-            <h2 className="text-xl font-semibold text-foreground">Selected Projects</h2>
-            <Link href="/portfolio" className="notion-link text-sm">
-              View all →
-            </Link>
-          </div>
-          <div className="grid sm:grid-cols-2 gap-3">
-            {projects.map((project) => {
-              const card = (
-                <>
-                  <h3 className="font-semibold text-foreground group-hover:text-text-muted transition-colors">
-                    {project.title}
-                  </h3>
-                  <p className="text-sm leading-[1.6] text-text-muted mt-1">
-                    {project.description}
-                  </p>
-                  <div className="flex flex-wrap gap-1.5 mt-3">
-                    {project.tech.map((tech) => (
-                      <span key={tech} className="notion-pill text-xs">
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </>
-              );
-              return project.href ? (
-                <a
-                  key={project.title}
-                  href={project.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block notion-card group"
-                >
-                  {card}
-                </a>
-              ) : (
-                <div key={project.title} className="notion-card">
-                  {card}
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        <SideProjects />
-
         {/* Experience */}
         <section className="mt-8">
           <h2 className="text-xl font-semibold text-foreground mb-3">Experience</h2>
@@ -181,6 +115,75 @@ export default function HomePage() {
                 </ul>
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* Projects */}
+        <section className="mt-8">
+          <ProjectTabs
+            projects={
+              <>
+                <div className="grid sm:grid-cols-2 gap-3">
+                  {projects.map((project) => {
+                    const card = (
+                      <>
+                        <h3 className="font-semibold text-foreground group-hover:text-text-muted transition-colors">
+                          {project.title}
+                        </h3>
+                        <p className="text-sm leading-[1.6] text-text-muted mt-1">
+                          {project.description}
+                        </p>
+                        <div className="flex flex-wrap gap-1.5 mt-3">
+                          {project.tech.map((tech) => (
+                            <span key={tech} className="notion-pill text-xs">
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+                      </>
+                    );
+                    return project.href ? (
+                      <a
+                        key={project.title}
+                        href={project.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block notion-card group"
+                      >
+                        {card}
+                      </a>
+                    ) : (
+                      <div key={project.title} className="notion-card">
+                        {card}
+                      </div>
+                    );
+                  })}
+                </div>
+                <Link href="/portfolio" className="notion-link text-sm inline-block mt-3">
+                  View all →
+                </Link>
+              </>
+            }
+            sideProjects={<SideProjects />}
+          />
+        </section>
+
+        {/* GitHub Contributions */}
+        <section className="mt-8">
+          <h2 className="text-xl font-semibold text-foreground mb-3">GitHub</h2>
+          <div className="notion-card">
+            <GithubGraph
+              account="AslamSDM"
+              months={21}
+              animation="cascade"
+              animationSpeed={1.4}
+              cellSize={10}
+              cellGap={2}
+
+              cellRadius={4}
+              ambientEffect="twinkle"
+              ambientIntensity={0.7}
+            />
           </div>
         </section>
 
